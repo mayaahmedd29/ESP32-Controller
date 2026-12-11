@@ -1,0 +1,46 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESP Controller</title>
+<style>
+ body{font-family:system-ui,sans-serif;margin:0;padding:16px;background:#f4f5f7;color:#222}
+ .card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px #0002}
+ h1{font-size:1.3rem} h2{font-size:1rem;margin:0 0 10px}
+ .row{display:flex;gap:10px}
+ button{flex:1;padding:18px;font-size:1.1rem;border:0;border-radius:10px;color:#fff;cursor:pointer}
+ #on{background:#2e9e4f} #off{background:#c0392b}
+ .big{font-size:2.4rem;font-weight:700}
+ table{width:100%;border-collapse:collapse;font-size:.85rem} td,th{padding:6px;text-align:left;border-bottom:1px solid #eee}
+ .ok{color:#2e9e4f} .no{color:#c0392b} #net{font-size:.8rem;color:#888}
+</style></head><body>
+<h1>ESP Controller</h1>
+<div class="card"><h2>LED switch</h2>
+ <div class="row"><button id="on">Power ON</button><button id="off">Power OFF</button></div>
+ <p>LED is <b id="led">…</b></p></div>
+<div class="card"><h2>Touches since boot</h2><div class="big" id="touches">…</div></div>
+<div class="card"><h2>Connected devices</h2>
+ <table><thead><tr><th>MAC</th><th>IP</th><th>Allowed</th></tr></thead><tbody id="clients"></tbody></table></div>
+<div id="net"></div>
+<script>
+const POLL_MS = 500;   // polling interval: bounds the "real time" delay on every phone
+async function refresh(){
+  try{
+    const t0 = performance.now();
+    const s = await (await fetch('/api/status')).json();
+    const rtt = performance.now() - t0;               // round-trip time of GET /api/status
+    document.getElementById('led').textContent = s.led.toUpperCase();
+    document.getElementById('touches').textContent = s.touches;
+    const c = await (await fetch('/api/clients')).json();
+    document.getElementById('clients').innerHTML = c.map(d =>
+      `<tr><td>${d.mac}</td><td>${d.ip}</td><td class="${d.allowed?'ok':'no'}">${d.allowed?'allowed':'not allowed'}</td></tr>`).join('');
+    document.getElementById('net').textContent = 'RTT ' + rtt.toFixed(0) + ' ms';
+  }catch(e){ document.getElementById('net').textContent = 'connection lost…'; }
+}
+async function setLed(state){
+  await fetch('/api/led',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({state})});
+  refresh();
+}
+document.getElementById('on').onclick  = () => setLed('on');
+document.getElementById('off').onclick = () => setLed('off');
+refresh(); setInterval(refresh, POLL_MS);
+</script></body></html>
