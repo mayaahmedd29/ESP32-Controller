@@ -1,10 +1,13 @@
 # ESP32 Smart Wi-Fi Controller
+
 ## CSEN B403 – Course Project
 
+**Team Number: 21**
+
 **Team Members:**
-- Maya Ahmed
-- Nada Mohamed
-- Rodaina Mohamed
+- Maya Ahmed — 22002501 — ROBO
+- Nada Mohamed — 22002517 — ROBO
+- Rodaina Mohamed — 22002530 — ROBO
 
 ---
 
@@ -12,7 +15,7 @@
 
 This project implements a smart control system using an ESP32-WROOM-32 microcontroller programmed with MicroPython.
 
-The ESP32 creates its own WPA2-protected Wi-Fi access point named `CN-Team01` and runs a lightweight HTTP server. Authorized devices can connect to the network and access a web-based dashboard through:
+The ESP32 creates its own WPA2-protected Wi-Fi access point named `CN-Team01` and runs a lightweight HTTP server. Authorized devices can connect to the network and access the web-based dashboard through:
 
 **http://192.168.4.1/**
 
@@ -22,7 +25,7 @@ The dashboard allows users to:
 - View connected devices and their access permissions.
 - Observe communication response time.
 
-The system supports multiple connected devices, with their dashboard information synchronized through periodic HTTP requests.
+The system supports multiple connected devices, with dashboard information synchronized through periodic HTTP requests.
 
 ## 2. Hardware and Software Requirements
 
@@ -111,8 +114,8 @@ The dashboard communicates with the ESP32 using JavaScript Fetch API requests an
 
 Users can control the LED through two dashboard buttons:
 
-- Power ON: activates the LED.
-- Power OFF: deactivates the LED.
+- **Power ON:** Activates the LED.
+- **Power OFF:** Deactivates the LED.
 
 The LED is controlled through GPIO 2.
 
@@ -217,6 +220,7 @@ The following functional tests were completed:
 | Unknown endpoint handling | Passed |
 | ESP32 restart and recovery | Passed |
 | Automatic startup after power reconnection | Passed |
+| Recovery after an incomplete HTTP request | Passed |
 
 ### API Testing
 
@@ -231,11 +235,16 @@ The following responses were verified:
 
 ### Performance Testing
 
-The dashboard displays the measured request-response time (RTT).
+Latency and touch-response measurements were conducted to evaluate the responsiveness of the system.
 
-Detailed latency and touch-response measurements can be added after conducting repeated measurements under controlled conditions.
+The performance evaluation considers:
+- HTTP request-response time (RTT).
+- Touch sensor response time.
+- System responsiveness during operation.
 
-No long-duration stability or maximum-client-capacity measurements are claimed in this report.
+The measured numerical results and measurement methodology should be presented in the final project report.
+
+No long-duration stability or maximum-client-capacity measurements are claimed in this README.
 
 ## 10. Design Limitations and Future Improvements
 
